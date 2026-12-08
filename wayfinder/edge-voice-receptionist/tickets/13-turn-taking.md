@@ -11,4 +11,4 @@ blocked_by: [06, 07, 09]
 
 ## Question
 
-Which framework does the spec adopt, and how exactly does the pipeline classify and react to Backchannel, Hold Request and Barge-in, emit its own Backchannels, and cover silence during tool calls and retrieval?
+Which framework does the spec adopt, and how exactly does the pipeline classify and react to Backchannel, Hold Request and Barge-in, and cover silence during tool calls and retrieval?

@@ -19,7 +19,7 @@ A **build-ready architecture spec** for an on-device voice agent that answers ca
   - A **physical SIM** in a cellular modem is required; the phone line sits behind a telephony adapter so SIP can be added later.
   - **One company per Deployment**, **one call at a time** per SIM, **English only**.
   - Latency: **p50 < 1 s, p95 < 1.5 s** from end of Caller speech to agent audio; never more than ~1.5 s of dead air (filler speech during tool calls and retrieval).
-  - Turn-taking: Backchannels don't stop the agent; Hold Requests pause it silently; Barge-ins stop it and discard the unspoken reply; the agent emits its own Backchannels.
+  - Turn-taking: Backchannels don't stop the agent; Hold Requests pause it silently; Barge-ins stop it and discard the unspoken reply. The agent does **not** emit its own Backchannels (dropped after turn-detection research: phone round-trip makes them land late).
   - Knowledge Pack: admin uploads in the device web UI → background rebuild → activated between calls → previous pack kept for roll-back.
   - Every Integration, the built-in Booking calendar included, is an **MCP server**; companies with their own system plug in their MCP server instead.
   - First target: appointment-based small businesses (clinic, salon, service desk) with a generic Booking shape.
@@ -54,3 +54,4 @@ A **build-ready architecture spec** for an on-device voice agent that answers ca
 - Fleet management: remote updates and config for many Deployments from one place. The spec only ensures a single per-Deployment config bundle exists.
 - Languages other than English.
 - More than one simultaneous call per SIM, and more than one company per device.
+- Agent-emitted Backchannels ("mm-hm" while the Caller talks): dropped by the user after [turn-detection research](tickets/07-turn-detection.md) showed 300–800 ms phone round-trip makes them land as the Caller resumes.
