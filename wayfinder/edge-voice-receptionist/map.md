@@ -31,6 +31,9 @@ A **build-ready architecture spec** for an on-device voice agent that answers ca
 
 <!-- one line per closed ticket -->
 
+- [Is a 4B-class speech-to-speech model viable for this agent?](tickets/01-s2s-viability.md): No; cascaded pipeline, with full-duplex S2S only as a possible later turn-taking front-end ("Haru 4B" = higurashi-ai/Haru-4B, no tool calling, ~12GB).
+- [Which streaming STT, tool-calling LLM and TTS models fit 8GB and meet the latency target?](tickets/02-cascade-models.md): Nemotron streaming 0.6B STT → Qwen3.5-4B INT4 → Kokoro-82M; meets latency on RTX 4060, not with a 4B LLM on Jetson Orin Nano; 8 kHz WER is the main risk.
+
 ## Not yet specified
 
 - **Component architecture**: process and service boundaries on the device (telephony adapter, voice engine, dialogue/agent core, Integration host, Knowledge Pack service, console) and the events between them. Becomes specifiable once the speech pipeline, framework and Handover mechanics are settled.
