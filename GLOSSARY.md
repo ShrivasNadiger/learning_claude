@@ -30,6 +30,10 @@ _Avoid_: Reservation, appointment (as distinct concepts)
 A tool or MCP server, local or owned by the company, that the agent calls to act on the company's systems (e.g. to make a **Booking**).
 _Avoid_: Plugin, connector
 
+**Call Record**:
+What the device keeps about a finished call: who called, when, for how long, how it ended, and what the call produced (a **Booking**, a message, an **Alert**); never what was said.
+_Avoid_: Transcript, call log
+
 ### Turn-taking
 
 **Backchannel**:
@@ -43,6 +47,10 @@ _Avoid_: Pause, interruption
 **Barge-in**:
 A **Caller** utterance that takes the turn (a new question or a correction), stopping the agent mid-reply.
 _Avoid_: Interruption (when meaning any overlap)
+
+**Voice Engine**:
+The part of the agent that hears and speaks: it turns the **Caller**'s audio into text and turn signals, and the agent's reply text into speech; reasoning and actions stay outside it.
+_Avoid_: Speech stack, audio pipeline
 
 ### Escalation
 

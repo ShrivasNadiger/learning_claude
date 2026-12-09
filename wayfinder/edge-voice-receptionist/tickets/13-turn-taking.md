@@ -12,3 +12,5 @@ blocked_by: [06, 07, 09]
 ## Question
 
 Which framework does the spec adopt, and how exactly does the pipeline classify and react to Backchannel, Hold Request and Barge-in, and cover silence during tool calls and retrieval?
+
+_Context from the speech-pipeline decision: turn-taking lives inside the **Voice Engine**, which emits Caller text and turn events (end of turn, Barge-in, Hold Request, resumed) to the agent core and takes reply text plus cancel. The STT slot must stream partial text for the keyword rules._
