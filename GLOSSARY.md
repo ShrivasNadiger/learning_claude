@@ -47,12 +47,16 @@ _Avoid_: Interruption (when meaning any overlap)
 ### Escalation
 
 **Handover**:
-Transfer of the live call from the agent to a **Receptionist**.
+Transfer of the live call from the agent to a **Receptionist**; offered only by **Deployments** that enable it.
 _Avoid_: Escalation, transfer (alone)
 
 **Alert**:
 A notification to a **Receptionist** that does not move the call.
 _Avoid_: Notification, ping
+
+**Message**:
+A **Caller**'s request, taken down by the agent, for a **Receptionist** to call them back; always raised as an **Alert**. A Message is never a **Handover**.
+_Avoid_: Voicemail, callback request
 
 ### Deployment
 
