@@ -3,7 +3,7 @@ title: "Define the Integration contract: MCP tool shapes for Booking and the bui
 labels: [wayfinder:grilling]
 parent: ../map.md
 status: open
-assignee:
+assignee: ShrivasNadiger
 blocked_by: []
 ---
 
