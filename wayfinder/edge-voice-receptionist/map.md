@@ -39,15 +39,16 @@ A **build-ready architecture spec** for an on-device voice agent that answers ca
 - [Which voice-agent framework fits a custom modem audio transport with interruption handling and MCP?](tickets/06-voice-framework.md): Pipecat with a custom modem transport and in-process Nemotron STT (reusing NVIDIA NeMo Voice Agent); native MCP; Hold Request handling is custom code.
 - [Which VAD, turn-detection and backchannel models can tell Backchannel, Hold Request and Barge-in apart fast enough?](tickets/07-turn-detection.md): Silero VAD v6.3 + Smart Turn v3.2 on CPU, keyword rules on streaming STT text for Backchannel/Hold/Barge-in; agent Backchannels risky over phone latency (recommended off by default).
 - [What Indian rules govern AI-answered business calls, call recording consent and Caller data?](tickets/08-india-rules.md): DPDP bites 13 May 2027 (SPDI until then); two-layer notice with spoken AI disclosure; ≥1-year retention floor; no AI-voiced callbacks or SMS (TRAI 2026); clinics: no medical advice, cloud off; 8 points for a lawyer.
+- [Define the Integration contract: MCP tool shapes for Booking and the built-in calendar](tickets/14-integration-contract.md): Six fixed-name Booking tools with fixed error codes and read-back before every write; Booking Reference, or phone + name, to change or cancel; company MCP servers map their tools to our roles by name (3 required), extra tools exposed with write-confirm; URL + token + Test connection; built-in calendar is a local MCP server for services, staff, hours, rules and Bookings.
 
 ## Not yet specified
 
 - **Component architecture**: process and service boundaries on the device (telephony adapter, voice engine, dialogue/agent core, Integration host, Knowledge Pack service, console) and the events between them. Becomes specifiable once the speech pipeline, framework and Handover mechanics are settled.
 - **Cloud LLM fallback policy**: what triggers fallback (latency, failure, low confidence), what data may leave the device, and how a Deployment turns it on.
-- **Dialogue design**: persona, greeting, on-topic guardrails, the exact on-topic refusal wording, and how the agent confirms Booking details by voice (spelling names, reading back dates and phone numbers).
+- **Dialogue design**: persona, greeting, on-topic guardrails, the exact on-topic refusal wording, and the exact spoken wording of Booking read-backs (what gets read back is settled in the Integration contract).
 - **Deployment configuration bundle**: the single config package per Deployment (SIM, Knowledge Pack, Integrations, persona, Receptionists, retention) that a future fleet tool would push.
 - **Testing and evaluation**: how calls are simulated and scored for latency, grounding, tool-call correctness and turn-taking before a Deployment goes live. Needs a labelled set of a few hundred Caller overlaps (Backchannel / Hold Request / Barge-in / noise / echo) from real or role-played Indian-English calls.
-- **Device security**: access control for the console and admin UI, secrets for company MCP servers.
+- **Device security**: access control for the console and admin UI; how company MCP server tokens are encrypted at rest (the Integration contract settled only that they are stored encrypted).
 - **Phased build plan**: the order of building, written last once the components are fixed.
 
 ## Out of scope
@@ -56,3 +57,5 @@ A **build-ready architecture spec** for an on-device voice agent that answers ca
 - Languages other than English.
 - More than one simultaneous call per SIM, and more than one company per device.
 - Agent-emitted Backchannels ("mm-hm" while the Caller talks): dropped by the user after [turn-detection research](tickets/07-turn-detection.md) showed 300–800 ms phone round-trip makes them land as the Caller resumes.
+- Booking waitlists and slot holds: ruled out in the [Integration contract](tickets/14-integration-contract.md); writes are atomic and return alternatives on conflict instead.
+- OAuth sign-in to company MCP servers: v1 uses a static token ([Integration contract](tickets/14-integration-contract.md)).

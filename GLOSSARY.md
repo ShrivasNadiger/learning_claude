@@ -26,6 +26,10 @@ _Avoid_: Memory file, database, KB
 A claim on a time slot with the company that a **Caller** can create, change, or cancel; covers what a given company may call a reservation, appointment, or schedule.
 _Avoid_: Reservation, appointment (as distinct concepts)
 
+**Booking Reference**:
+A short number the agent reads out when a **Booking** is confirmed; quoting it later lets a **Caller** change or cancel that **Booking** from any phone.
+_Avoid_: Booking ID, secret ID, confirmation code
+
 **Integration**:
 A tool or MCP server, local or owned by the company, that the agent calls to act on the company's systems (e.g. to make a **Booking**).
 _Avoid_: Plugin, connector
