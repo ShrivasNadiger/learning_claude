@@ -3,7 +3,7 @@ title: "Define Handover mechanics on the phone line"
 labels: [wayfinder:grilling]
 parent: ../map.md
 status: open
-assignee:
+assignee: ShrivasNadiger
 blocked_by: [03]
 ---
 
