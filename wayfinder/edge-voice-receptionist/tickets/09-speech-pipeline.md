@@ -3,7 +3,7 @@ title: "Choose the speech pipeline: speech-to-speech or cascaded, and which mode
 labels: [wayfinder:grilling]
 parent: ../map.md
 status: open
-assignee:
+assignee: ShrivasNadiger
 blocked_by: [01, 02]
 ---
 
